@@ -1,0 +1,160 @@
+/* ===== 全ページ共通 ===== */
+body {
+  margin: 0;
+  font-family: "Yu Gothic UI", "Hiragino Sans", "Meiryo", sans-serif;
+  color: #4a2c20;
+  background: #fff3ea;
+}
+footer {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  background: #ffe0cb;
+}
+
+/* ===== トップページ ===== */
+
+/* 上の看板：左が赤、真ん中が写真、右がオレンジ */
+header {
+  padding: 120px 20px 150px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(90deg, #d92b2b 0 25%, transparent 25% 75%, #f0702a 75% 100%), url("office.jpg") center / cover #8a4a35;
+}
+/* 写真の上でも文字が読めるように敷く、半透明の板 */
+.title {
+  display: inline-block;
+  padding: 24px 40px;
+  background: rgba(60, 25, 15, 0.65);
+  border-radius: 12px;
+}
+.title h1 {
+  margin: 0 0 12px;
+  font-size: 40px;
+}
+.title p {
+  margin: 0;
+  font-size: 18px;
+}
+
+/* 4つのメニューのカード */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 960px;
+  margin: -60px auto 80px;
+  padding: 0 20px;
+  list-style: none;
+}
+.menu a {
+  display: block;
+  padding: 40px 10px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #c93a1e;
+  text-decoration: none;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(200, 70, 30, 0.18);
+  transition: 0.2s;
+}
+.menu a:hover {
+  color: white;
+  background: #d9481f;
+  transform: translateY(-6px);
+}
+
+/* ===== 中のページ（会社概要など） ===== */
+
+/* 左のメニューと右の中身を横に並べる */
+.page {
+  display: flex;
+  min-height: 90vh;
+}
+nav {
+  flex: 0 0 210px;
+  padding: 40px 24px;
+}
+.logo {
+  margin: 0 0 32px;
+  font-size: 20px;
+  font-weight: bold;
+}
+nav a {
+  display: block;
+  padding: 10px 0;
+  color: #8a5a45;
+  text-decoration: none;
+}
+nav a:hover, nav .now {
+  color: #c93a1e;
+  font-weight: bold;
+}
+main {
+  flex: 1;
+  max-width: 930px;
+  margin: 40px 0;
+  background: white;
+  box-shadow: 0 0 16px rgba(200, 70, 30, 0.15);
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+.text {
+  padding: 32px 72px 64px;
+  line-height: 1.9;
+}
+.text h1 {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  font-size: 30px;
+  font-weight: normal;
+  border-bottom: 2px solid #f0702a;
+}
+.text h2 {
+  margin: 32px 0 4px;
+  font-size: 20px;
+  color: #c93a1e;
+}
+.text p {
+  margin: 0 0 16px;
+}
+table {
+  width: 100%;
+  margin-top: 24px;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 14px 8px;
+  text-align: left;
+  border-bottom: 1px solid #f0d9cb;
+}
+th {
+  width: 110px;
+  color: #c93a1e;
+}
+
+/* ===== スマホ用（画面の幅が700px以下のとき） ===== */
+@media (max-width: 700px) {
+  header {
+    padding: 80px 12px 110px;
+    background: linear-gradient(90deg, #d92b2b 0 10%, transparent 10% 90%, #f0702a 90% 100%), url("office.jpg") center / cover #8a4a35;
+  }
+  .title { padding: 20px 16px; }
+  .title h1 { font-size: 24px; }
+  .title p { font-size: 15px; }
+  .menu { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .menu a { padding: 28px 8px; font-size: 17px; }
+  .page { display: block; }
+  nav { padding: 20px; }
+  .logo { margin-bottom: 8px; }
+  nav a { display: inline-block; margin-right: 16px; }
+  main { margin: 0; }
+  .photo { height: 220px; }
+  .text { padding: 24px 20px 48px; }
+}
